@@ -1,0 +1,33 @@
+<!--
+Name: Tanish Gurung
+BU Username: tanishg
+Email: tanishg@bu.edu
+CS412 Assignment 9
+Description: Displays all dad jokes or a single selected joke.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Dad Jokes</title>
+</head>
+<body>
+
+    <h1>All Dad Jokes</h1>
+
+    {% for joke in jokes %}
+        <p>
+            <a href="/dadjokes/joke/{{ joke.pk }}">
+                {{ joke.text }}
+            </a>
+            — {{ joke.contributor }}
+        </p>
+    {% empty %}
+        <p>No jokes available.</p>
+    {% endfor %}
+
+    <a href="/dadjokes/">Home</a>
+
+</body>
+</html>

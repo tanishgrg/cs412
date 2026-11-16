@@ -54,3 +54,11 @@ htmlcov/
 .coverage.*
 
 voter_analytics/newton_voters.csv
+# Local environment and generated files
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.expo/
+staticfiles/

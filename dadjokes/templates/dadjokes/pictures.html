@@ -1,0 +1,36 @@
+<!--
+Name: Tanish Gurung
+BU Username: tanishg
+Email: tanishg@bu.edu
+CS412 Assignment 9
+Description: Displays all pictures or a single selected picture.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Funny Pictures</title>
+</head>
+<body>
+
+    <h1>All Funny Pictures</h1>
+
+    {% for picture in pictures %}
+        <p>Contributed by: {{ picture.contributor }}</p>
+
+        <a href="/dadjokes/picture/{{ picture.pk }}">
+            <img
+                src="{{ picture.image_url }}"
+                width="250"
+                alt="Funny picture"
+            >
+        </a>
+    {% empty %}
+        <p>No pictures available.</p>
+    {% endfor %}
+
+    <a href="/dadjokes/">Home</a>
+
+</body>
+</html>

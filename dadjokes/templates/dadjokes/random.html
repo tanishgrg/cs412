@@ -1,0 +1,36 @@
+<!--
+Name: Tanish Gurung
+BU Username: tanishg
+Email: tanishg@bu.edu
+CS412 Assignment 9
+Description: Displays a randomly selected joke and picture.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Dad Joke</title>
+</head>
+<body>
+
+    <h1>Random Dad Joke 😂</h1>
+
+    {% if joke %}
+        <h2>{{ joke.text }}</h2>
+        <p>Contributed by: {{ joke.contributor }}</p>
+    {% endif %}
+
+    {% if picture %}
+        <img src="{{ picture.image_url }}" width="300" alt="Funny picture">
+    {% endif %}
+
+    <p>
+        <a href="/dadjokes/random">Get Another Joke</a>
+    </p>
+
+    <a href="/dadjokes/jokes">All Jokes</a>
+    <a href="/dadjokes/pictures">All Pictures</a>
+
+</body>
+</html>
