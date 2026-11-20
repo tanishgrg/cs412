@@ -24,6 +24,14 @@ from .views import (
     DeleteLikeView,
 )
 
+from .api_views import (
+    ProfileListAPIView,
+    ProfileDetailAPIView,
+    ProfilePostsAPIView,
+    ProfileFeedAPIView,
+    LoginAPIView,
+)
+
 urlpatterns = [
     path("", ProfileListView.as_view(), name="show_all_profiles"),
     path("create_profile", CreateProfileView.as_view(), name="create_profile"),
@@ -97,5 +105,31 @@ urlpatterns = [
         "post/<int:pk>/delete_like",
         DeleteLikeView.as_view(),
         name="delete_like"
+    ),
+        # REST API
+    path(
+        "api/",
+        ProfileListAPIView.as_view(),
+        name="api_profiles"
+    ),
+    path(
+        "api/profile/<int:pk>/",
+        ProfileDetailAPIView.as_view(),
+        name="api_profile"
+    ),
+    path(
+        "api/profile/<int:pk>/posts/",
+        ProfilePostsAPIView.as_view(),
+        name="api_posts"
+    ),
+    path(
+        "api/profile/<int:pk>/feed/",
+        ProfileFeedAPIView.as_view(),
+        name="api_feed"
+    ),
+    path(
+        "api/login/",
+        LoginAPIView.as_view(),
+        name="api_login"
     ),
 ]

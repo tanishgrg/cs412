@@ -1,1 +1,1 @@
-https://cs-webapps.bu.edu/tanishg/dadjokes/api
+https://cs-webapps.bu.edu/tanishg/mini_insta/api/
