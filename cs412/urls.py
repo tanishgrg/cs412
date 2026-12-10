@@ -1,3 +1,6 @@
+# Name: Tanish Gurung
+# BU Email: tanishg@bu.edu
+# Description: Preserve course assignment routes and mount InternTrack at project/.
 """
 URL configuration for cs412 project.
 
@@ -25,6 +28,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
+    path("project/", include("project.urls")),
     path("admin/", admin.site.urls),
     path("quotes/", include("quotes.urls")),
     path("restaurant/", include("restaurant.urls")),

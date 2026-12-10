@@ -1,3 +1,6 @@
+# Name: Tanish Gurung
+# BU Email: tanishg@bu.edu
+# Description: Shared CS412 settings with environment-based deployment options.
 """
 Django settings for cs412 project.
 
@@ -10,25 +13,42 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
+import json
+import django
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Apache does not inherit exports from an SSH shell. An optional private JSON
+# file outside the repository supplies the same settings to WSGI and manage.py.
+CONFIG_FILE = Path(os.environ.get('CS412_CONFIG_FILE', str(BASE_DIR.parent / 'cs412-secrets.json')))
+if CONFIG_FILE.is_file():
+    with CONFIG_FILE.open(encoding='utf-8') as config_handle:
+        private_settings = json.load(config_handle)
+    for setting_name, setting_value in private_settings.items():
+        if setting_name.startswith(('DJANGO_', 'GMAIL_')) and isinstance(setting_value, str):
+            os.environ.setdefault(setting_name, setting_value)
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-b_0(qn&(ggn#cyg08p5^j)9fub7dpk07!bqff9v5b2x+1aecw4'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-interntrack-local-development-only')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
+if not DEBUG and not os.environ.get('DJANGO_SECRET_KEY'):
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('Set DJANGO_SECRET_KEY when DJANGO_DEBUG=0.')
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "cs-webapps.bu.edu"]
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,cs-webapps.bu.edu").split(",")
 
 
 # Application definition
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -45,6 +65,7 @@ INSTALLED_APPS = [
     'dadjokes',
     'rest_framework',
     'rest_framework.authtoken',
+    'project',
 ]
 
 MIDDLEWARE = [
@@ -84,7 +105,7 @@ WSGI_APPLICATION = 'cs412.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.environ.get('DJANGO_DB_PATH', str(BASE_DIR / 'db.sqlite3')),
     }
 }
 
@@ -113,7 +134,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/New_York'
 
 USE_I18N = True
 
@@ -127,13 +148,10 @@ USE_TZ = True
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
-
-import os
+if django.VERSION >= (6, 1):
+    MAILERS = {'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend'}}
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend'
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = 'static/'
@@ -157,3 +175,22 @@ if socket.gethostname() == CS_DEPLOYMENT_HOSTNAME:
 LOGIN_URL = "/mini_insta/login/"
 LOGIN_REDIRECT_URL = "/mini_insta/"
 LOGOUT_REDIRECT_URL = "/mini_insta/"
+# The BU Apache configuration supplies the application prefix through SCRIPT_NAME.
+# Set these in the WSGI environment, not only in an interactive SSH shell.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '0'))
+SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SSL_REDIRECT', '0') == '1'
+if os.environ.get('DJANGO_FORCE_SCRIPT_NAME'):
+    FORCE_SCRIPT_NAME = os.environ['DJANGO_FORCE_SCRIPT_NAME']
+if os.environ.get('DJANGO_STATIC_URL'):
+    STATIC_URL = os.environ['DJANGO_STATIC_URL']
+if os.environ.get('DJANGO_MEDIA_URL'):
+    MEDIA_URL = os.environ['DJANGO_MEDIA_URL']
+
+# Optional Google OAuth credentials; tokens are encrypted separately from SECRET_KEY.
+GMAIL_CLIENT_ID = os.environ.get('GMAIL_CLIENT_ID', '')
+GMAIL_CLIENT_SECRET = os.environ.get('GMAIL_CLIENT_SECRET', '')
+GMAIL_REDIRECT_URI = os.environ.get('GMAIL_REDIRECT_URI', '')
+GMAIL_TOKEN_KEY = os.environ.get('GMAIL_TOKEN_KEY', '')

@@ -1,0 +1,65 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading heading-row">
+<div>
+<p class="eyebrow">FIND YOUR NEXT CHAPTER</p>
+<h1>Opportunity starts here.</h1>
+<p>Explore internships. Find your fit. Make your next move.</p>
+</div>
+<span class="count-pill">{{ paginator.count }} opportunities</span>
+</div>
+<form class="filters card" method="get">
+<div>
+<label for="q">Search opportunities</label>
+<input id="q" name="q" value="{{ selected.q|default:'' }}" placeholder="Role, company, or keyword">
+</div>
+<div>
+<label for="location">Location</label>
+<input id="location" name="location" value="{{ selected.location|default:'' }}" placeholder="City or remote">
+</div>
+<div>
+<label for="category">Field</label>
+<select id="category" name="category">
+<option value="">All fields</option>{% for value,label in categories %}<option value="{{ value }}" {% if selected.category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+</div>
+<div>
+<label for="source">Source</label>
+<select id="source" name="source">
+<option value="">All sources</option>{% for value,label in sources %}<option value="{{ value }}" {% if selected.source == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+</div>
+<div>
+<label for="availability">Availability</label>
+<select id="availability" name="availability">
+<option value="active">Active listings</option>
+<option value="demo" {% if selected.availability == 'demo' %}selected{% endif %}>Demo examples (synthetic)</option>
+<option value="all" {% if selected.availability == 'all' %}selected{% endif %}>Include closed</option>
+</select>
+</div>
+<div>
+<label for="sort">Sort by</label>
+<select id="sort" name="sort">
+<option value="newest">Newest added</option>
+<option value="company" {% if selected.sort == 'company' %}selected{% endif %}>Company</option>
+<option value="deadline" {% if selected.sort == 'deadline' %}selected{% endif %}>Deadline</option>
+</select>
+</div>
+<button class="button">Find opportunities</button>
+<a href="{% url 'project:internships' %}">Reset</a>
+</form>
+<div class="listing-grid">{% for internship in internships %}<article class="card listing-card">
+<div class="heading-row">
+<span class="company-mark">{{ internship.company.name|slice:':1' }}</span>
+<span class="badge">{{ internship.get_category_display }}</span>
+</div>
+<p class="company-name">{{ internship.company.name }}</p>
+<h2>
+<a href="{% url 'project:internship_detail' internship.pk %}">{{ internship.title }}</a>
+</h2>
+<p class="muted">{{ internship.location }}</p>
+<div class="listing-foot">
+<span>{% if internship.source == 'simplify' %}<a href="https://github.com/SimplifyJobs/Summer2027-Internships" target="_blank" rel="noopener noreferrer">Pitt CSC &amp; Simplify</a>{% else %}{{ internship.get_source_display }}{% endif %}{% if internship.is_demo %} · Synthetic example{% elif not internship.is_active %} · Closed{% endif %}</span>
+<a href="{% url 'project:internship_detail' internship.pk %}" aria-label="View {{ internship.title }} at {{ internship.company.name }}">View role ↗</a>
+</div>
+</article>{% empty %}<section class="card empty">
+<h2>A fresh start.</h2>
+<p>No opportunities match these filters. Try another field or location, or check back after the next listing import.</p>
+<a href="{% url 'project:internships' %}">Clear filters</a>
+</section>{% endfor %}</div>{% include 'project/pagination.html' %}{% endblock %}

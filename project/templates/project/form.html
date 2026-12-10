@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading">
+<p class="eyebrow">YOUR WORKSPACE</p>
+<h1>{{ title }}</h1>{% if hint %}<p>{{ hint }}</p>{% endif %}</div>
+<section class="card form-card">
+{% if needs_application %}
+<h2>Save an internship first</h2>
+<p>Recruiting events belong to an application. Save an opportunity to your tracker, then add an interview or assessment.</p>
+<a class="button" href="{% url 'project:internships' %}">Find opportunities ↗</a>
+{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions">
+<button class="button" type="submit">Save changes</button>
+{% if cancel_url %}<a href="{{ cancel_url }}">Cancel</a>{% else %}<a href="{% url 'project:applications' %}">Back to tracker</a>{% endif %}
+</div>
+</form>{% endif %}
+</section>{% endblock %}

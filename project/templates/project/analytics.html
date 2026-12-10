@@ -1,0 +1,32 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading">
+<p class="eyebrow">THE BIGGER PICTURE</p>
+<h1>Put progress in perspective.</h1>
+<p>A personal snapshot of your recruiting journey, built from your own records.</p>
+</div>
+<section class="stats">
+<div class="card">
+<span>Tracked opportunities</span>
+<strong>{{ total }}</strong>
+</div>
+<div class="card">
+<span>Beyond saved</span>
+<strong>{{ submitted }}</strong>
+</div>
+<div class="card">
+<span>Recorded interview rate</span>
+<strong>{{ interview_rate }}%</strong>
+</div>
+<div class="card">
+<span>Current offer rate</span>
+<strong>{{ offer_rate }}%</strong>
+</div>
+</section>{% if not total %}<div class="card empty">
+<h2>Your story is just beginning.</h2>
+<p>Save an opportunity and record your progress to bring these charts to life.</p>
+<a href="{% url 'project:internships' %}">Discover internships ↗</a>
+</div>{% endif %}<div class="chart-grid">{% for chart in charts %}<section class="card chart">{{ chart|safe }}</section>{% endfor %}</div>
+<aside class="card methodology">
+<h2>What these numbers mean</h2>
+<p>“Beyond saved” includes every application with a status other than Saved. Both rates use that count as the denominator. The recorded interview rate counts distinct applications with a technical, behavioral, or recruiter interview event, including scheduled events. The offer rate counts applications currently marked Offer Received.</p>
+<p>These are snapshots, not historical conversion rates: changing a status does not preserve earlier stages. Assessments and deadline events do not count as interviews. The date chart uses recorded application dates; {{ undated }} applications beyond Saved have no date recorded. Saved opportunities are included if you have entered an application date.</p>
+</aside>{% endblock %}

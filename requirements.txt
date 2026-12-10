@@ -1,0 +1,7 @@
+# Compatible with the documented BU Django 4.2 environment and local Django 6.1.
+Django>=4.2.20,<6.2
+djangorestframework>=3.16,<3.19
+Pillow>=10,<14
+plotly>=5.24,<8
+# Optional Gmail token encryption (available on documented BU environment).
+cryptography>=41,<48

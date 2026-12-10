@@ -1,0 +1,56 @@
+{% extends 'project/base.html' %}{% block content %}<section class="hero">
+<div>
+<p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+<h1>Big ambitions.<br>A clearer <em>path forward.</em>
+</h1>
+<p class="lead">Find your next internship, keep every application in one place, and make room for what comes next.</p>
+<div class="actions">
+<a class="button" href="{% url 'project:internships' %}">Explore opportunities ↗</a>
+<a class="button secondary" href="{% if user.is_authenticated %}{% url 'project:applications' %}{% else %}{% url 'project:register' %}{% endif %}">Open your tracker</a>
+</div>
+<p class="muted">Built for computer science, computer engineering & data science students.</p>
+</div>
+<aside class="hero-panel">
+<span class="eyebrow">LESS SCATTERED. MORE FOCUSED.</span>
+<h2>Your recruiting journey,<br>all together.</h2>
+<div class="journey">
+<span>01</span>
+<div>
+<strong>Discover your fit</strong>
+<p>{{ listing_count }} active opportunities to explore.</p>
+</div>
+</div>
+<div class="journey">
+<span>02</span>
+<div>
+<strong>Keep moving forward</strong>
+<p>Saved roles, applications, and next steps.</p>
+</div>
+</div>
+<div class="journey">
+<span>03</span>
+<div>
+<strong>See the bigger picture</strong>
+<p>Personal insights from your real progress.</p>
+</div>
+</div>
+<div class="panel-foot">One workspace. Every possibility. ↗</div>
+</aside>
+</section>
+<section class="feature-grid">
+<article class="card">
+<p class="eyebrow">DISCOVER</p>
+<h2>A role worth exploring.</h2>
+<p>Search companies, locations, and technical fields. Save the opportunities that feel right.</p>
+</article>
+<article class="card">
+<p class="eyebrow">ORGANIZE</p>
+<h2>Nothing slips through.</h2>
+<p>Track your recruiting stages and keep notes, assessments, and interviews close at hand.</p>
+</article>
+<article class="card">
+<p class="eyebrow">UNDERSTAND</p>
+<h2>Progress you can see.</h2>
+<p>Turn your applications into a clearer view of your search with personal recruiting analytics.</p>
+</article>
+</section>{% endblock %}

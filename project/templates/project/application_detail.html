@@ -1,0 +1,32 @@
+{% extends 'project/base.html' %}{% block content %}<p class="breadcrumb">
+<a href="{% url 'project:applications' %}">← My tracker</a>
+</p>
+<section class="card detail-card">
+<p class="eyebrow">{{ application.internship.company.name }}</p>
+<h1>{{ application.internship.title }}</h1>
+<span class="badge status-{{ application.status }}">{{ application.get_status_display }}</span>
+<dl>
+<dt>Date applied</dt>
+<dd>{{ application.date_applied|default:'Not recorded' }}</dd>
+<dt>Saved on</dt>
+<dd>{{ application.date_created|date:'M j, Y' }}</dd>
+<dt>Location</dt>
+<dd>{{ application.internship.location }}</dd>
+</dl>
+<h2>Your notes</h2>{{ application.notes|default:'No notes yet. Add reminders, contacts, or preparation ideas.'|linebreaks }}<div class="actions">
+<a class="button" href="{% url 'project:application_update' application.pk %}">Update application</a>
+<a class="button secondary" href="{% url 'project:interview_create' %}?application={{ application.pk }}">Add recruiting event</a>
+<a href="{% url 'project:internship_detail' application.internship.pk %}">View opportunity ↗</a>
+<a class="danger-link" href="{% url 'project:application_delete' application.pk %}">Delete</a>
+</div>
+</section>
+<div class="section-heading">
+<h2>Recruiting events</h2>
+</div>
+<div class="feature-grid">{% for interview in application.interview_set.all %}<article class="card">
+<h3>
+<a href="{% url 'project:interview_detail' interview.pk %}">{{ interview.get_event_type_display }}</a>
+</h3>
+<p>{{ interview.scheduled_at|date:'M j, Y · g:i A' }} ET</p>
+<span class="badge">{% if interview.completed %}Completed{% else %}Scheduled{% endif %}</span>
+</article>{% empty %}<article class="card empty">No events for this application yet.</article>{% endfor %}</div>{% endblock %}

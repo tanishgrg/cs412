@@ -1,0 +1,25 @@
+{% extends 'project/base.html' %}{% block content %}<p class="breadcrumb">
+<a href="{% url 'project:internships' %}">← All opportunities</a>
+</p>
+<section class="card detail-card">
+<p class="eyebrow">{{ internship.company.name }}</p>
+<h1>{{ internship.title }}</h1>
+<p class="lead">{{ internship.location }}</p>
+<div class="tags">
+<span class="badge">{{ internship.get_category_display }}</span>
+{% if internship.source == 'simplify' %}<a class="badge" href="https://github.com/SimplifyJobs/Summer2027-Internships" target="_blank" rel="noopener noreferrer">Source: Pitt CSC &amp; Simplify</a>{% else %}<span class="badge">{{ internship.get_source_display }}</span>{% endif %}
+<span class="badge">{% if internship.is_demo %}Synthetic demo{% elif internship.is_active %}Active{% else %}Closed{% endif %}</span>
+</div>
+<dl>
+<dt>Posted</dt>
+<dd>{{ internship.date_posted|default:'Not provided' }}</dd>
+<dt>Deadline</dt>
+<dd>{{ internship.deadline|default:'Not provided' }}</dd>{% if internship.company.industry %}<dt>Industry</dt>
+<dd>{{ internship.company.industry }}</dd>{% endif %}</dl>
+<h2>About this opportunity</h2>
+<div class="prose">{{ internship.description|default:'Visit the application page for the full role description and eligibility requirements.'|linebreaks }}</div>
+<div class="actions">
+{% if internship.is_demo %}<p class="message">This is a synthetic demonstration listing. It is not a real opening and has no application page.</p>{% else %}<a class="button" href="{{ internship.application_url }}" target="_blank" rel="noopener noreferrer">Visit application page ↗</a>{% endif %}{% if tracked_application %}<a class="button secondary" href="{% url 'project:application_detail' tracked_application.pk %}">View in my tracker</a>{% elif user.is_authenticated %}<form method="post" action="{% url 'project:save_internship' internship.pk %}">{% csrf_token %}<button class="button secondary">Save to my tracker</button>
+</form>{% else %}<a href="{% url 'project:login' %}?next={% url 'project:internship_detail' internship.pk %}">Log in to save</a>{% endif %}</div>
+{% if not internship.is_demo %}<p class="muted">Applying happens on the external site. Update your tracker after submitting.</p>{% endif %}
+</section>{% endblock %}

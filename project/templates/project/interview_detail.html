@@ -1,0 +1,21 @@
+{% extends 'project/base.html' %}{% block content %}<p class="breadcrumb">
+<a href="{% url 'project:interviews' %}">← Recruiting events</a>
+</p>
+<section class="card detail-card">
+<p class="eyebrow">{{ interview.application.internship.company.name }}</p>
+<h1>{{ interview.get_event_type_display }}</h1>
+<p class="lead">{{ interview.application.internship.title }}</p>
+<dl>
+<dt>When</dt>
+<dd>{{ interview.scheduled_at|date:'M j, Y · g:i A' }} Eastern time</dd>
+<dt>Where</dt>
+<dd>{{ interview.location|default:'Not provided' }}</dd>
+<dt>Status</dt>
+<dd>{% if interview.completed %}Completed{% else %}Scheduled{% endif %}</dd>
+</dl>
+<h2>Preparation & notes</h2>{{ interview.notes|default:'No notes yet.'|linebreaks }}<div class="actions">
+<a class="button" href="{% url 'project:interview_update' interview.pk %}">Edit event</a>
+<a href="{% url 'project:application_detail' interview.application.pk %}">View application ↗</a>
+<a class="danger-link" href="{% url 'project:interview_delete' interview.pk %}">Delete</a>
+</div>
+</section>{% endblock %}

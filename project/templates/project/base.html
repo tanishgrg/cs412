@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}InternTrack · Your next chapter{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'project/favicon.svg' %}">
+<link rel="stylesheet" href="{% static 'project/styles.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<div class="nav-shell">
+<a class="brand" href="{% url 'project:home' %}">
+<span class="brand-icon">it</span> InternTrack<span class="brand-dot">.</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="{% url 'project:internships' %}">Discover</a>{% if user.is_authenticated %}<a href="{% url 'project:applications' %}">My tracker</a>
+<a href="{% url 'project:interviews' %}">Interviews</a>
+<a href="{% url 'project:analytics' %}">Analytics</a>
+<a href="{% url 'project:gmail' %}">Gmail</a>
+<a href="{% url 'project:profile' %}">Profile</a>
+<form class="inline" method="post" action="{% url 'project:logout' %}">{% csrf_token %}<button class="link-button">Log out</button>
+</form>{% else %}<a href="{% url 'project:login' %}">Log in</a>
+<a class="button small" href="{% url 'project:register' %}">Get started ↗</a>{% endif %}</nav>
+</div>
+</header>
+<main id="main" class="shell">{% if user.is_authenticated and user.username|slice:':5' == 'demo_' %}<aside class="message">Demonstration account · Records seeded for this account are synthetic examples, not real recruiting activity.</aside>{% endif %}{% for message in messages %}<div class="message" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer class="shell">
+<span class="brand">InternTrack.</span>
+<span>A little more clarity. A lot more possibility.</span>
+<span>CS412 · Tanish Gurung</span>
+</footer>
+</body>
+</html>

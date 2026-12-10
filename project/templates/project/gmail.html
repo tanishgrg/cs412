@@ -1,0 +1,20 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading">
+<p class="eyebrow">AN OPTIONAL HELPING HAND</p>
+<h1>Recruiting updates, connected.</h1>
+<p>Check recent recruiting emails for clear updates to applications you already track.</p>
+</div>
+<section class="card form-card">
+<h2>Gmail connection</h2>{% if not configured %}<p>Gmail is not configured on this server. Discovery, tracking, interviews, and analytics are ready to use.</p>
+<p>The server administrator needs to configure a Google OAuth client before connecting accounts.</p>{% elif connected %}<p>Your Gmail account is connected for this login session.</p>
+<div class="actions">
+<form method="post" action="{% url 'project:gmail_sync' %}">{% csrf_token %}<button class="button">Sync recent updates</button>
+</form>
+<form method="post" action="{% url 'project:gmail_disconnect' %}">{% csrf_token %}<button class="button secondary">Disconnect Gmail</button>
+</form>
+</div>{% else %}<p>Connect using Google to grant read-only email access. InternTrack cannot send, modify, or delete your emails.</p>
+<form method="post" action="{% url 'project:gmail_connect' %}">{% csrf_token %}<button class="button">Connect Gmail ↗</button>
+</form>{% endif %}<h2>How matching works</h2>
+<p>Sync checks up to 50 recent matching messages from the last 30 days. Only an explicit subject signal from a company-owned email domain can update a uniquely matched application. Companies need a website in InternTrack to verify the sender domain. Messages from recruiting platforms may be skipped.</p>
+<p>Ambiguous messages, older messages, replies, saved roles, and applications already marked Offer Received, Rejected, or Withdrawn are skipped. Emails do not create interview events. Review your tracker after syncing.</p>
+<p>Tokens are encrypted in your server-side login session. Logging out removes the connection locally; Disconnect also tries to revoke Google access. Message content and email addresses are not saved. A hash remembers processed messages, including skipped ones.</p>
+</section>{% endblock %}

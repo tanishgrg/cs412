@@ -1,0 +1,137 @@
+/* Tanish Gurung · tanishg@bu.edu · InternTrack responsive shared styles. */
+:root{--ink:#21382d;--muted:#6b766e;--green:#356b54;--paper:#f7f8f3;--border:#dfe5db;--white:#fff;--accent:#dcecbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:#1d4935}
+header{background:rgba(255,255,255,.95);border-bottom:1px solid var(--border)}
+.nav-shell,.shell{width:min(1240px,92%);margin:auto}
+.nav-shell{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:28px}
+nav,.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;font-weight:600}
+.brand{font-size:23px;font-weight:750;text-decoration:none;letter-spacing:-1px;color:var(--ink);white-space:nowrap}
+.brand-icon{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--green);color:white;font-style:italic;margin-right:6px}
+.brand-dot{color:#73944c}
+.inline{display:inline}
+.link-button{background:none;border:0;padding:0;color:var(--green);font:inherit;cursor:pointer}
+main.shell{min-height:70vh;padding-bottom:70px}
+.button{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;text-decoration:none;padding:12px 21px;font:inherit;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer;white-space:nowrap}
+.button:hover{background:#244c3b;color:white}
+.button.secondary{background:transparent;color:var(--ink);border-color:#bdcaba}
+.button.small{padding:9px 16px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:2px;color:var(--green);margin-bottom:15px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(32px,4.2vw,54px);line-height:1.15;letter-spacing:-2px;font-weight:650;margin-bottom:22px}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.5px}
+h3{line-height:1.4}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:75px;padding:82px 0 65px}
+.hero h1{font-size:clamp(44px,5vw,68px)}
+em{font-family:Georgia,serif;font-weight:400;color:var(--green)}
+.lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:570px}
+.hero .actions{margin:30px 0 20px}
+.muted{color:var(--muted);font-size:14px}
+.hero-panel{background:#e9eedf;border:1px solid #d9e1cf;border-radius:20px;padding:38px;box-shadow:12px 14px 0 #edf0e7}
+.hero-panel h2{font:32px/1.25 Georgia,serif;margin:18px 0 24px}
+.journey{display:flex;gap:20px;border-top:1px solid #cfd9c7;padding:18px 0 5px}
+.journey>span{font-size:12px;color:#5f7e56;padding-top:4px}
+.journey p{color:#5d6d5d;font-size:14px}
+.panel-foot{background:#d6e4c1;border-radius:8px;padding:14px;font-size:13px}
+.feature-grid,.listing-grid,.chart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:28px}
+.card p:last-child{margin-bottom:0}
+.card h2 a,.card h3 a{color:var(--ink);text-decoration:none}
+.card h2 a:hover,.card h3 a:hover{text-decoration:underline}
+.feature-grid p{color:var(--muted)}
+.page-heading{padding:48px 0 22px}
+.page-heading p:not(.eyebrow){color:var(--muted)}
+.heading-row,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.count-pill,.badge{display:inline-block;border-radius:6px;background:#f0f3eb;color:#5e715c;font-size:11px;font-weight:650;padding:5px 10px}
+.count-pill{font-size:13px;padding:10px 16px;white-space:nowrap}
+.filters{display:flex;align-items:end;gap:16px;flex-wrap:wrap;padding:22px;margin-bottom:28px}
+.filters>div{flex:1 1 145px}
+.filters label,label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+input,select,textarea{display:block;width:100%;border:1px solid #cbd6c8;border-radius:7px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
+input[type=checkbox]{display:inline;width:auto}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #aacb8b;outline-offset:3px}
+.listing-card{display:flex;flex-direction:column;min-height:300px}
+.company-mark{display:inline-grid;place-items:center;background:#f1f3ec;border:1px solid #e0e6d9;border-radius:10px;width:44px;height:44px;font-size:22px;font-weight:650}
+.listing-card .badge{max-width:70%}
+.company-name{margin:24px 0 6px;font-size:13px;font-weight:650}
+.listing-card h2{font-size:19px}
+.listing-foot{border-top:1px solid var(--border);padding-top:18px;margin-top:auto;display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.listing-foot a{font-weight:650;text-decoration:none;white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}
+.empty h2{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:12px 0 35px}
+.stats span{display:block;color:var(--muted);font-size:13px}
+.stats strong{display:block;font-size:36px;font-weight:600;margin-top:6px}
+.stats a{display:block;font-weight:650;margin-top:18px}
+.table-wrap{padding:0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);background:#f3f5ee}
+td,th{padding:19px 24px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+.table-sub{display:block;font-size:13px;margin-top:4px}
+.status-offer{background:#dceccc;color:#345c2b}
+.status-rejected{background:#f8e4df;color:#9b463a}
+.status-interviewing,.status-assessment{background:#fff0ca;color:#856120}
+.status-applied{background:#e0ebf8;color:#41648b}
+.section-heading{margin:36px 0 18px}
+.section-heading h2{margin:0}
+.form-card{max-width:690px}
+.form-card p{margin-bottom:22px}
+.helptext{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.form-card ul{font-size:13px;color:var(--muted);padding-left:20px}
+.form-card .errorlist{color:#a43e32}
+.form-card h2{margin-top:28px}
+.form-card h2:first-child{margin-top:0}
+.message{margin-top:22px;padding:14px 20px;border:1px solid #c6dcb6;border-radius:10px;background:#edf5e7}
+.detail-card{max-width:950px}
+.detail-card h1{font-size:40px}
+.detail-card .actions{margin-top:26px}
+.tags{display:flex;gap:10px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:12px;margin:30px 0}
+dt{color:var(--muted)}
+dd{margin:0}
+.prose{white-space:normal}
+.breadcrumb{padding-top:35px}
+.danger-link{color:#a54438}
+.button.danger{background:#a54438;border-color:#a54438}
+.tabs{margin:0 0 24px;gap:10px}
+.tabs a{padding:10px 18px;background:#e8eee1;border-radius:8px}
+.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chart{padding:10px;overflow:hidden;min-width:0}
+.methodology{margin-top:24px;font-size:14px;color:var(--muted)}
+.pagination{justify-content:center;margin-top:28px}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:20px;top:20px;background:white;padding:10px;z-index:100}
+footer.shell{border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:20px;padding:28px 0 35px;color:var(--muted);font-size:12px}
+footer .brand{font-size:18px}
+@media(max-width:1000px){.nav-shell{flex-wrap:wrap;padding:20px 0;gap:15px}
+.hero{gap:35px}
+.listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:40px 0;gap:30px}
+.hero-panel{padding:25px}
+.feature-grid,.listing-grid,.chart-grid{grid-template-columns:1fr}
+nav{gap:14px}
+.nav-shell nav a,.link-button{font-size:12px}
+.heading-row{flex-wrap:wrap}
+.card{padding:22px}
+.chart{padding:5px}
+.page-heading{padding-top:30px}
+.page-heading h1{font-size:36px}
+.stats{gap:10px}
+.stats .card{padding:17px}
+.stats strong{font-size:30px}
+.actions{gap:14px}
+dl{grid-template-columns:110px 1fr}
+footer.shell{flex-wrap:wrap}
+.filters{padding:18px}
+.filters>div{flex-basis:100%}
+.detail-card h1{font-size:30px}
+}
+
+
+.tabs a[aria-current="page"]{background:var(--green);color:white}

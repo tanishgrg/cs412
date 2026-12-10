@@ -1,0 +1,30 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading heading-row">
+<div>
+<p class="eyebrow">PREPARE FOR WHAT'S NEXT</p>
+<h1>Your next conversations.</h1>
+<p>Interviews, assessments, and deadlines, all in one place. Times are Eastern.</p>
+</div>
+<a class="button" href="{% url 'project:interview_create' %}">Add an event ↗</a>
+</div>
+<nav class="tabs" aria-label="Event filters">
+<a href="?show=upcoming" {% if show == 'upcoming' %}aria-current="page"{% endif %}>Upcoming</a>
+<a href="?show=past" {% if show == 'past' %}aria-current="page"{% endif %}>Past</a>
+<a href="?show=completed" {% if show == 'completed' %}aria-current="page"{% endif %}>Completed</a>
+<a href="?show=all" {% if show == 'all' %}aria-current="page"{% endif %}>All events</a>
+</nav>
+<div class="listing-grid">{% for interview in interviews %}<article class="card">
+<p class="eyebrow">{{ interview.scheduled_at|date:'M j, Y · g:i A' }} ET</p>
+<h2>
+<a href="{% url 'project:interview_detail' interview.pk %}">{{ interview.get_event_type_display }}</a>
+</h2>
+<p>
+<strong>{{ interview.application.internship.company.name }}</strong>
+</p>
+<p>{{ interview.application.internship.title }}</p>
+<p class="muted">{{ interview.location|default:'Location not provided' }}</p>
+<span class="badge">{% if interview.completed %}Completed{% else %}Scheduled{% endif %}</span>
+<a class="table-sub" href="{% url 'project:interview_update' interview.pk %}">Edit event ↗</a>
+</article>{% empty %}<section class="card empty">
+<h2>A little breathing room.</h2>
+<p>No events in this view. Schedule your next step from an application or add an event above.</p>
+</section>{% endfor %}</div>{% endblock %}

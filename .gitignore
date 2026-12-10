@@ -62,3 +62,15 @@ __pycache__/
 node_modules/
 .expo/
 staticfiles/
+
+# Private deployment/OAuth configuration (normally kept outside this repository)
+cs412-secrets.json
+*client_secret*.json
+
+# Local aggregation data (db.sqlite3 is historically tracked; use scoped commits)
+/db.sqlite3
+/db.sqlite3-wal
+/db.sqlite3-shm
+interntrack-simplify*.json
+interntrack-summer2027*.json
+/local_data/

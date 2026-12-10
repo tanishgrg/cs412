@@ -1,0 +1,11 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading">
+<p class="eyebrow">MAKE ROOM FOR YOUR NEXT CHAPTER</p>
+<h1>Start your journey.</h1>
+<p>One account for your opportunities, applications, and next steps.</p>
+</div>
+<section class="card form-card">
+<form method="post">{% csrf_token %}<h2>Your account</h2>{{ form.as_p }}<h2>A little about you</h2>{{ profile_form.as_p }}<button class="button" type="submit">Create account ↗</button>
+</form>
+<p>Already here? <a href="{% url 'project:login' %}">Log in</a>
+</p>
+</section>{% endblock %}

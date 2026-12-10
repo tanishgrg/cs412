@@ -1,0 +1,12 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading">
+<p class="eyebrow">GOOD TO SEE YOU AGAIN</p>
+<h1>Welcome back.</h1>
+<p>Your next opportunity is waiting.</p>
+</div>
+<section class="card form-card">
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}">
+<button class="button" type="submit">Log in ↗</button>
+</form>
+<p>New to InternTrack? <a href="{% url 'project:register' %}">Create an account</a>
+</p>
+</section>{% endblock %}

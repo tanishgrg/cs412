@@ -1,0 +1,97 @@
+{% extends 'project/base.html' %}{% block content %}<div class="page-heading heading-row">
+<div>
+<p class="eyebrow">YOUR RECRUITING WORKSPACE</p>
+<h1>Every step counts.</h1>
+<p>Your opportunities, your progress, your next chapter.</p>
+</div>
+<a class="button" href="{% url 'project:internships' %}">Find opportunities ↗</a>
+</div>
+<section class="stats">
+<div class="card">
+<span>In your tracker</span>
+<strong>{{ total }}</strong>
+</div>
+<div class="card">
+<span>Beyond saved</span>
+<strong>{{ submitted }}</strong>
+</div>
+<div class="card">
+<span>Offers received</span>
+<strong>{{ offers }}</strong>
+</div>
+<div class="card">
+<span>Keep the momentum</span>
+<a href="{% url 'project:analytics' %}">Explore your analytics ↗</a>
+</div>
+</section>
+<div class="section-heading">
+<h2>Your applications</h2>
+</div>
+<form class="filters card" method="get">
+<div>
+<label for="q">Search tracker</label>
+<input id="q" name="q" value="{{ selected.q|default:'' }}" placeholder="Company or role">
+</div>
+<div>
+<label for="status">Status</label>
+<select id="status" name="status">
+<option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if selected.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+</div>
+<div>
+<label for="sort">Sort by</label>
+<select id="sort" name="sort">
+<option value="updated">Last updated</option>
+<option value="company" {% if selected.sort == 'company' %}selected{% endif %}>Company</option>
+<option value="applied" {% if selected.sort == 'applied' %}selected{% endif %}>Date applied</option>
+<option value="status" {% if selected.sort == 'status' %}selected{% endif %}>Status</option>
+</select>
+</div>
+<button class="button">Filter tracker</button>
+<a href="{% url 'project:applications' %}">Reset</a>
+</form>
+<div class="card table-wrap">
+<table>
+<thead>
+<tr>
+<th>Company / role</th>
+<th>Status</th>
+<th>Date applied</th>
+<th>Last updated</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>{% for application in applications %}<tr>
+<td>
+<strong>{{ application.internship.company.name }}</strong>
+<a class="table-sub" href="{% url 'project:application_detail' application.pk %}">{{ application.internship.title }}</a>
+</td>
+<td>
+<span class="badge status-{{ application.status }}">{{ application.get_status_display }}</span>
+</td>
+<td>{{ application.date_applied|default:'—' }}</td>
+<td>{{ application.last_updated|date:'M j, Y' }}</td>
+<td>
+<a href="{% url 'project:application_update' application.pk %}">Update ↗</a>
+</td>
+</tr>{% empty %}<tr>
+<td colspan="5" class="empty">
+<h2>Make your first move.</h2>
+<p>Save an internship from Discover to start tracking. If you have filters selected, try clearing them.</p>
+<a href="{% url 'project:internships' %}">Explore opportunities ↗</a>
+</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+<div class="section-heading">
+<h2>Coming up next</h2>
+<a href="{% url 'project:interviews' %}">All events ↗</a>
+</div>
+<div class="feature-grid">{% for interview in upcoming %}<article class="card">
+<p class="eyebrow">{{ interview.scheduled_at|date:'M j · g:i A' }} ET</p>
+<h3>
+<a href="{% url 'project:interview_detail' interview.pk %}">{{ interview.get_event_type_display }}</a>
+</h3>
+<p>{{ interview.application.internship.company.name }}</p>
+</article>{% empty %}<article class="card empty">
+<p>No upcoming events. Add an interview or assessment from an application when you have your next step.</p>
+</article>{% endfor %}</div>{% endblock %}
